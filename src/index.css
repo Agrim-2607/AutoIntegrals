@@ -4,6 +4,17 @@
 @tailwind utilities;
 /* stylelint-enable at-rule-no-unknown */
 
+:root {
+  --dd-bg: #0b0b0b;
+  --dd-card: #111827;
+  --dd-lighter: #374151;
+  --dd-primary: #DC2626;
+  --dd-accent: #FF5A5A;
+  --dd-text: #ffffff;
+}
+
 body {
-  @apply bg-dark-bg text-white font-sans;
+  background-color: var(--dd-bg);
+  color: var(--dd-text);
+  font-family: 'Inter', sans-serif;
 }
