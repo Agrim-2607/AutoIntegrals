@@ -8,7 +8,9 @@ const Header = () => {
     <header className="bg-dark-card py-4 shadow-md fixed w-full z-50 top-0">
       <div className="container mx-auto flex justify-between items-center px-6">
         <div className="flex items-center gap-4">
-          <div className="text-2xl font-extrabold text-primary tracking-wider uppercase">AutoIntegral</div>
+          <a href="#home" className="flex items-center gap-4">
+            <img src="/assets/logo.svg" alt="AutoIntegral" className="h-10 w-auto" />
+          </a>
           <nav className="hidden md:flex gap-6 text-gray-300">
             <a href="#about" className="hover:text-primary">About</a>
             <a href="#mechanics" className="hover:text-primary">Mechanics</a>
