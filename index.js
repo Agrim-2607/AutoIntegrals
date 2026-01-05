@@ -11,15 +11,17 @@
 // Load environment variables from .env in development
 require("dotenv").config();
 
-import express from 'express';
-import { supabase } from './supabaseClient.js'; // import clien
-
 const express = require('express');
 const cors = require('cors');
 const { createClient } = require('@supabase/supabase-js');
 const PORT = 4000;
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true
+  })
+);
 app.use(express.json());
 
 // Check for required environment variables at startup
@@ -128,6 +130,13 @@ app.get('/profiles', async (req, res) => {
 
 // Health check
 app.get('/', (req, res) => res.send('AutoIntegral backend is running'));
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "Backend is connected successfully"
+  });
+});
+
 
 // ✅ Test Supabase route
 app.get('/test-supabase', async (req, res) => {

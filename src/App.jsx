@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { healthCheck } from "./api/backend";
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import MechanicsListSection from './components/MechanicsListSection';
@@ -6,6 +7,21 @@ import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 
 function App() {
+    useEffect(() => {
+    fetch("http://localhost:4000/api/health")
+      .then(res => res.json())
+      .then(data => setMessage(data.message))
+      .catch(err => console.error(err));
+  }, []);
+
+  return (
+    <div>
+      <h1>AutoIntegral</h1>
+      <p>{message}</p>
+    </div>
+  );
+
+
   // State to manage whether to show 4-wheeler or 2-wheeler mechanics
   const [vehicleType, setVehicleType] = useState('4w');
 
