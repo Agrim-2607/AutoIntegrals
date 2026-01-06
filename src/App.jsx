@@ -7,6 +7,8 @@ import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 
 function App() {
+    const [vehicleType, setVehicleType] = useState("4w");
+
     useEffect(() => {
     fetch("http://localhost:4000/api/health")
       .then(res => res.json())
@@ -14,16 +16,6 @@ function App() {
       .catch(err => console.error(err));
   }, []);
 
-  return (
-    <div>
-      <h1>AutoIntegral</h1>
-      <p>{message}</p>
-    </div>
-  );
-
-
-  // State to manage whether to show 4-wheeler or 2-wheeler mechanics
-  const [vehicleType, setVehicleType] = useState('4w');
 
   return (
     <div className="antialiased font-sans bg-dark-bg min-h-screen text-white">
