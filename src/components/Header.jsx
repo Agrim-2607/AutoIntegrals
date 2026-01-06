@@ -1,78 +1,41 @@
 import React, { useState } from 'react';
+import AuthModal from "./AuthModal"; 
 
-const Header = () => {
+export default function Header() {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
 
   return (
-    <header className="bg-dark-card py-4 shadow-md fixed w-full z-50 top-0">
-      <div className="container mx-auto flex justify-between items-center px-6">
-        <div className="flex items-center gap-4">
-          <a href="#home" className="flex items-center gap-4">
-            <img src="/assets/logo.svg" alt="AutoIntegral" className="h-10 w-auto" />
-          </a>
-          <nav className="hidden md:flex gap-6 text-gray-300">
-            <a href="#about" className="hover:text-primary">About</a>
-            <a href="#mechanics" className="hover:text-primary">Mechanics</a>
-          </nav>
-        </div>
+    <>
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          {/* Brand */}
+          <h1 className="text-2xl font-bold tracking-wide">
+            <span className="text-red-600">Auto</span>Integral
+          </h1>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowLogin(true)}
-            className="px-4 py-2 rounded bg-transparent border border-primary text-primary hover:bg-primary/10"
-          >
-            Login
-          </button>
-          <button
-            onClick={() => setShowRegister(true)}
-            className="px-4 py-2 rounded bg-primary text-white"
-          >
-            Sign up
-          </button>
-        </div>
-      </div>
-
-      {showLogin && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-40">
-          <div className="bg-dark-card border border-gray-700 p-6 rounded w-full max-w-md">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">Login</h3>
-              <button onClick={() => setShowLogin(false)} className="text-gray-400">&times;</button>
-            </div>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Logged in (demo)'); setShowLogin(false); }}>
-              <input className="w-full px-3 py-2 mb-3 bg-transparent border border-gray-700 rounded" placeholder="Email" />
-              <input className="w-full px-3 py-2 mb-4 bg-transparent border border-gray-700 rounded" placeholder="Password" type="password" />
-              <div className="flex justify-end gap-2">
-                <button type="button" onClick={() => setShowLogin(false)} className="px-4 py-2 rounded border">Cancel</button>
-                <button className="px-4 py-2 rounded bg-primary text-white">Login</button>
-              </div>
-            </form>
+          {/* Actions */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setAuthMode("login")}
+              className="text-sm font-medium text-gray-700 hover:text-black transition"
+            >
+              Login
+            </button>
+            <button
+              onClick={() => setAuthMode("signup")}
+              className="px-4 py-2 text-sm font-medium rounded-md bg-red-600 text-white hover:bg-red-700 transition"
+            >
+              Sign up
+            </button>
           </div>
         </div>
-      )}
+      </header>
 
-      {showRegister && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-40">
-          <div className="bg-dark-card border border-gray-700 p-6 rounded w-full max-w-md">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">Sign up</h3>
-              <button onClick={() => setShowRegister(false)} className="text-gray-400">&times;</button>
-            </div>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Registered (demo)'); setShowRegister(false); }}>
-              <input className="w-full px-3 py-2 mb-3 bg-transparent border border-gray-700 rounded" placeholder="Name" />
-              <input className="w-full px-3 py-2 mb-3 bg-transparent border border-gray-700 rounded" placeholder="Email" />
-              <input className="w-full px-3 py-2 mb-4 bg-transparent border border-gray-700 rounded" placeholder="Password" type="password" />
-              <div className="flex justify-end gap-2">
-                <button type="button" onClick={() => setShowRegister(false)} className="px-4 py-2 rounded border">Cancel</button>
-                <button className="px-4 py-2 rounded bg-primary text-white">Sign up</button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {authMode && (
+        <AuthModal mode={authMode} onClose={() => setAuthMode(null)} />
       )}
-    </header>
+    </>
   );
 };
 
-export default Header; 
